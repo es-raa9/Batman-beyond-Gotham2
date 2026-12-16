@@ -1,0 +1,650 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080c16">
+<title>Beyond Gotham | Classified</title>
+
+<style>
+* { box-sizing: border-box; }
+
+:root {
+  --gold: #e8c66d;
+  --gold2: #a98a45;
+  --bg: #080c16;
+  --panel: #111a2b;
+  --muted: #9aa7bd;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #f4f1e8;
+  font-family: Georgia, serif;
+  min-height: 100vh;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.hidden { display: none !important; }
+
+/* INTRO */
+#intro {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+  background:
+    radial-gradient(ellipse at 50% 25%, #263957 0%, #101a2c 30%, #080c16 75%);
+}
+
+.intro-content {
+  width: 100%;
+  max-width: 500px;
+}
+
+.bat-symbol {
+  font-size: 76px;
+  color: var(--gold);
+  text-shadow: 0 0 30px #e8c66d66;
+  margin-bottom: 15px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+#intro h1 {
+  font-size: clamp(25px, 7vw, 42px);
+  letter-spacing: 4px;
+  margin: 20px 0 10px;
+}
+
+#intro p {
+  color: var(--muted);
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+#progress {
+  font-size: 48px;
+  color: var(--gold);
+  margin: 30px 0 15px;
+  font-family: Arial, sans-serif;
+}
+
+.progress-track {
+  width: 100%;
+  height: 6px;
+  background: #293449;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#fill {
+  width: 0%;
+  height: 100%;
+  background: var(--gold);
+  box-shadow: 0 0 15px var(--gold);
+}
+
+#verified {
+  color: var(--gold);
+  letter-spacing: 3px;
+  margin: 25px 0;
+}
+
+.gold-button {
+  background: var(--gold);
+  color: #111522;
+  border: none;
+  padding: 14px 28px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  border-radius: 3px;
+}
+
+#openFile { display: none; }
+
+/* MAIN */
+#main {
+  display: none;
+  padding: 20px 15px 50px;
+}
+
+header {
+  text-align: center;
+  padding: 35px 10px;
+  border-bottom: 1px solid #b28f4644;
+  background: radial-gradient(ellipse at top, #1c2d48, transparent 75%);
+}
+
+header .bat-symbol { font-size: 55px; margin: 0; }
+
+header h1 {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: clamp(23px, 6vw, 35px);
+}
+
+header p {
+  color: var(--muted);
+  letter-spacing: 2px;
+  font-size: 11px;
+}
+
+.container {
+  max-width: 750px;
+  margin: auto;
+}
+
+.card {
+  background: linear-gradient(145deg, #131e31, #0d1422);
+  border: 1px solid #b28f4644;
+  border-radius: 8px;
+  padding: 23px;
+  margin: 20px 0;
+  box-shadow: 0 10px 30px #0004;
+}
+
+.card h2 {
+  color: var(--gold);
+  font-size: 19px;
+  letter-spacing: 1px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.stat {
+  background: #080e1a;
+  padding: 15px 5px;
+  border-radius: 5px;
+}
+
+.stat strong {
+  display: block;
+  color: var(--gold);
+  font-size: 24px;
+  font-family: Arial, sans-serif;
+}
+
+.stat span {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+#studyTime {
+  font-family: Arial, sans-serif;
+  font-size: 42px;
+  color: var(--gold);
+  text-align: center;
+  margin: 20px 0;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.dark-button {
+  padding: 11px 17px;
+  background: #26364e;
+  color: white;
+  border: 1px solid #60718b;
+  border-radius: 3px;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 5px;
+  border-bottom: 1px solid #ffffff12;
+  color: #d9dfeb;
+  font-size: 14px;
+}
+
+.task input {
+  accent-color: var(--gold);
+  width: 18px;
+  height: 18px;
+}
+
+.task input:checked + span {
+  text-decoration: line-through;
+  color: #8d9aaf;
+}
+
+#taskProgress {
+  color: var(--gold);
+  margin-top: 15px;
+}
+
+.message {
+  text-align: center;
+  color: var(--gold);
+  font-size: 18px;
+  line-height: 1.8;
+  font-style: italic;
+  min-height: 60px;
+}
+
+#award {
+  display: none;
+  text-align: center;
+  padding: 30px 17px;
+  background: #f3e8c8;
+  color: #222;
+  border: 7px double #a27b31;
+  border-radius: 4px;
+  margin-top: 20px;
+}
+
+#award.show { display: block; }
+
+#award h2 {
+  color: #79551b;
+  font-size: 26px;
+  letter-spacing: 2px;
+}
+
+#award h3 {
+  font-size: 23px;
+  color: #79551b;
+}
+
+#award .award-name {
+  font-size: 30px;
+  font-weight: bold;
+  margin: 25px 0;
+}
+
+#award .award-title {
+  font-size: 23px;
+  font-weight: bold;
+  color: #9a6b1e;
+}
+
+#award p { line-height: 1.8; }
+
+footer {
+  text-align: center;
+  color: #69768d;
+  padding: 35px 10px;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 400px) {
+  .card { padding: 17px; }
+  .stats { gap: 5px; }
+  .stat strong { font-size: 19px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- CLASSIFIED INTRO -->
+<section id="intro">
+  <div class="intro-content">
+    <div class="bat-symbol">🦇</div>
+    <div class="eyebrow">WAYNE SYSTEMS // CLASSIFIED</div>
+    <h1>BEYOND GOTHAM</h1>
+    <p>ACCESSING CLASSIFIED FILE...</p>
+
+    <div id="progress">0%</div>
+
+    <div class="progress-track">
+      <div id="fill"></div>
+    </div>
+
+    <h3 id="verified" hidden>✓ THE REAL BATMAN</h3>
+
+    <button id="openFile" class="gold-button">
+      OPEN FILE →
+    </button>
+  </div>
+</section>
+
+<!-- MAIN FILE -->
+<main id="main">
+
+<header>
+  <div class="bat-symbol">🦇</div>
+  <h1>WELCOME TO GOTHAM</h1>
+  <p>THE BATMAN CLASSIFIED PROJECT</p>
+</header>
+
+<div class="container">
+
+<section class="card">
+  <h2>01 // MISSION STATUS</h2>
+  <p class="muted">
+    Your mission has officially started. Five days. Five challenges.
+    One real Batman.
+  </p>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="days">5</strong>
+      <span>DAYS LEFT</span>
+    </div>
+    <div class="stat">
+      <strong id="hours">00</strong>
+      <span>HOURS</span>
+    </div>
+    <div class="stat">
+      <strong id="minutes">00</strong>
+      <span>MINUTES</span>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>02 // TRAINING ROOM</h2>
+  <p class="muted">
+    Focus mode activated. Ten minutes of concentration.
+  </p>
+
+  <div id="studyTime">10:00</div>
+
+  <div class="controls">
+    <button class="gold-button" id="startTimer">START</button>
+    <button class="dark-button" id="pauseTimer">PAUSE</button>
+    <button class="dark-button" id="resetTimer">RESET</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2>03 // FIVE DAY CHALLENGE</h2>
+  <p class="muted">
+    Complete your daily missions and track your progress.
+  </p>
+
+  <div id="tasks">
+    <label class="task">
+      <input type="checkbox">
+      <span>DAY 01 — Complete your first mission.</span>
+    </label>
+
+    <label class="task">
+      <input type="checkbox">
+      <span>DAY 02 — Train your mind and focus.</span>
+    </label>
+
+    <label class="task">
+      <input type="checkbox">
+      <span>DAY 03 — Learn something new.</span>
+    </label>
+
+    <label class="task">
+      <input type="checkbox">
+      <span>DAY 04 — Keep moving forward.</span>
+    </label>
+
+    <label class="task">
+      <input type="checkbox">
+      <span>DAY 05 — Finish the mission.</span>
+    </label>
+  </div>
+
+  <p id="taskProgress">MISSION PROGRESS: 0 / 5</p>
+</section>
+
+<section class="card">
+  <h2>04 // BATMAN'S MESSAGE</h2>
+  <div class="message" id="message">
+    It's not who you are underneath. It's what you do that defines you.
+  </div>
+
+  <div class="controls">
+    <button class="dark-button" id="newMessage">
+      NEW MESSAGE
+    </button>
+  </div>
+</section>
+
+<section class="card">
+  <h2>05 // CLASSIFIED AWARD</h2>
+  <p class="muted">
+    An official Gotham recognition file.
+  </p>
+
+  <div class="controls">
+    <button class="gold-button" id="awardButton">
+      OPEN YOUR AWARD
+    </button>
+  </div>
+
+  <div id="award">
+    <div style="font-size:40px">🦇</div>
+    <p>WAYNE SYSTEMS // GOTHAM CITY</p>
+    <h2>CERTIFICATE OF ACHIEVEMENT</h2>
+    <p>This certificate is proudly presented to</p>
+    <div class="award-name">BATMAN MINA</div>
+    <p>For outstanding courage, determination, intelligence and dedication.</p>
+    <div class="award-title">WORLD'S NUMBER ONE</div>
+    <p>Officially recognized by Gotham City.</p>
+    <p style="margin-top:35px">THE BATMAN PROJECT</p>
+  </div>
+
+  <div class="controls" style="margin-top:15px">
+    <button class="dark-button" id="printAward">
+      PRINT / SAVE PDF
+    </button>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  WAYNE SYSTEMS © GOTHAM CITY
+  <br><br>
+  END OF CLASSIFIED FILE
+</footer>
+
+</main>
+
+<script>
+"use strict";
+
+/* INTRO LOADING */
+const progress = document.getElementById("progress");
+const fill = document.getElementById("fill");
+const verified = document.getElementById("verified");
+const openFile = document.getElementById("openFile");
+const intro = document.getElementById("intro");
+const main = document.getElementById("main");
+
+let loadingNumber = 0;
+
+const loadingInterval = setInterval(function() {
+  loadingNumber += 1;
+
+  progress.textContent = loadingNumber + "%";
+  fill.style.width = loadingNumber + "%";
+
+  if (loadingNumber >= 100) {
+    clearInterval(loadingInterval);
+    verified.hidden = false;
+    openFile.style.display = "inline-block";
+  }
+}, 50);
+
+openFile.addEventListener("click", function() {
+  intro.style.display = "none";
+  main.style.display = "block";
+  window.scrollTo(0, 0);
+});
+
+/* FIVE DAY MISSION */
+const STORAGE_START = "gotham_mission_start";
+const STORAGE_TASKS = "gotham_tasks";
+
+let startTime = localStorage.getItem(STORAGE_START);
+
+if (!startTime) {
+  startTime = Date.now();
+  localStorage.setItem(STORAGE_START, startTime);
+} else {
+  startTime = Number(startTime);
+}
+
+function updateMission() {
+  const duration = 5 * 24 * 60 * 60 * 1000;
+  const remaining = Math.max(0, duration - (Date.now() - startTime));
+
+  document.getElementById("days").textContent =
+    Math.floor(remaining / 86400000);
+
+  document.getElementById("hours").textContent =
+    String(Math.floor((remaining % 86400000) / 3600000)).padStart(2, "0");
+
+  document.getElementById("minutes").textContent =
+    String(Math.floor((remaining % 3600000) / 60000)).padStart(2, "0");
+}
+
+updateMission();
+setInterval(updateMission, 1000);
+
+/* TASKS */
+const tasks = Array.from(
+  document.querySelectorAll("#tasks input")
+);
+
+let savedTasks = [];
+
+try {
+  savedTasks = JSON.parse(
+    localStorage.getItem(STORAGE_TASKS) || "[]"
+  );
+} catch (error) {
+  savedTasks = [];
+}
+
+tasks.forEach(function(task, index) {
+  task.checked = savedTasks[index] === true;
+
+  task.addEventListener("change", updateTasks);
+});
+
+function updateTasks() {
+  const values = tasks.map(task => task.checked);
+
+  localStorage.setItem(STORAGE_TASKS, JSON.stringify(values));
+
+  const completed = values.filter(Boolean).length;
+
+  document.getElementById("taskProgress").textContent =
+    "MISSION PROGRESS: " + completed + " / 5";
+}
+
+updateTasks();
+
+/* STUDY TIMER */
+let studySeconds = 600;
+let studyInterval = null;
+
+const studyDisplay = document.getElementById("studyTime");
+
+function renderStudyTime() {
+  const mins = Math.floor(studySeconds / 60);
+  const secs = studySeconds % 60;
+
+  studyDisplay.textContent =
+    String(mins).padStart(2, "0") + ":" +
+    String(secs).padStart(2, "0");
+}
+
+document.getElementById("startTimer").addEventListener("click", function() {
+  if (studyInterval !== null || studySeconds <= 0) return;
+
+  studyInterval = setInterval(function() {
+    studySeconds--;
+
+    renderStudyTime();
+
+    if (studySeconds <= 0) {
+      clearInterval(studyInterval);
+      studyInterval = null;
+      alert("MISSION COMPLETE! WELL DONE, BATMAN.");
+    }
+  }, 1000);
+});
+
+document.getElementById("pauseTimer").addEventListener("click", function() {
+  clearInterval(studyInterval);
+  studyInterval = null;
+});
+
+document.getElementById("resetTimer").addEventListener("click", function() {
+  clearInterval(studyInterval);
+  studyInterval = null;
+  studySeconds = 600;
+  renderStudyTime();
+});
+
+renderStudyTime();
+
+/* MOTIVATIONAL MESSAGES */
+const messages = [
+  "It's not who you are underneath. It's what you do that defines you.",
+  "The night is darkest just before the dawn.",
+  "A hero can be anyone.",
+  "Why do we fall? So we can learn to pick ourselves up.",
+  "Endure. You can become more than you are."
+];
+
+document.getElementById("newMessage").addEventListener("click", function() {
+  const randomIndex = Math.floor(Math.random() * messages.length);
+
+  document.getElementById("message").textContent =
+    messages[randomIndex];
+});
+
+/* AWARD */
+const award = document.getElementById("award");
+
+document.getElementById("awardButton").addEventListener("click", function() {
+  award.classList.toggle("show");
+
+  if (award.classList.contains("show")) {
+    award.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }
+});
+
+document.getElementById("printAward").addEventListener("click", function() {
+  award.classList.add("show");
+  window.print();
+});
+</script>
+
+</body>
+</html>
